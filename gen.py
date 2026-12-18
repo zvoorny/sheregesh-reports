@@ -4,7 +4,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from zoneinfo import ZoneInfo
-OUT=sys.argv[1]; LIFT=sys.argv[2] if len(sys.argv)>2 else 'unknown'
+import os; OUT=sys.argv[1]; os.makedirs(os.path.dirname(OUT) or '.',exist_ok=True); LIFT=sys.argv[2] if len(sys.argv)>2 else 'unknown'
 TZ='Asia/Novokuznetsk'; H=(1270,970,669)
 now=dt.datetime.now(ZoneInfo(TZ)); today=now.date()
 def get(url,p):
